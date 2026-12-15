@@ -1,0 +1,8 @@
+(program
+ (define f
+   (lambda (x)
+     (body
+      ((define y (primcall + x '1))
+       (define g (lambda (z) (body () (primcall * y z)))))
+      (app g x))))
+ (app f '2))

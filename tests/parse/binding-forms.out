@@ -1,0 +1,25 @@
+(program
+ (let* ((a '1) (b (primcall + a '1)))
+   (body
+    ()
+    (letrec ((even?
+              (lambda (n)
+                (body
+                 ()
+                 (if (primcall = n '0) '#t (app odd? (primcall - n '1))))))
+             (odd?
+              (lambda (n)
+                (body
+                 ()
+                 (if (primcall = n '0) '#f (app even? (primcall - n '1)))))))
+      (body
+       ()
+       (let loop ((i a) (acc '()))
+         (body
+          ()
+          (if (primcall > i b)
+            acc
+            (app
+             loop
+             (primcall + i '1)
+             (primcall cons (app even? i) acc))))))))))

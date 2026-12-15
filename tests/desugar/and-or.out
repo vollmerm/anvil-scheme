@@ -1,0 +1,8 @@
+(program
+ (begin
+   '#t
+   '1
+   (if '1 (if '2 '3 '#f) '#f)
+   '#f
+   '1
+   (let ((tmp.1 '1)) (if tmp.1 tmp.1 (let ((tmp.2 '2)) (if tmp.2 tmp.2 '3))))))

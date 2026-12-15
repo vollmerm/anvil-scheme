@@ -1,0 +1,1 @@
+(program (app (lambda (f) (app f '(1))) (lambda (arg.1) (primcall car arg.1))))

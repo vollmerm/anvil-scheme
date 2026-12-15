@@ -1,0 +1,4 @@
+(program
+ (letrec ((loop.1 (lambda (n.3) (app loop.1 n.3)))
+          (start.2 (lambda () (app loop.1 '0))))
+   (app start.2)))

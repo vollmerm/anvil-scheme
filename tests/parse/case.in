@@ -1,0 +1,1 @@
+(case (car (quote (b))) ((a b) 1) ((c) 2) (else 3))

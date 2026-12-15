@@ -1,0 +1,6 @@
+(define (classify x)
+  (cond ((null? x) (quote empty))
+        ((pair? x) => (lambda (t) t))
+        ((symbol? x))
+        (else (quote other) 0)))
+(classify 1)

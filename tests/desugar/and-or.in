@@ -1,0 +1,1 @@
+(program (begin (and) (and '1) (and '1 '2 '3) (or) (or '1) (or '1 '2 '3)))

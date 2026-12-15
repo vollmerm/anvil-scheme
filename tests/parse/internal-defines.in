@@ -1,0 +1,5 @@
+(define (f x)
+  (define y (+ x 1))
+  (define (g z) (* y z))
+  (g x))
+(f 2)

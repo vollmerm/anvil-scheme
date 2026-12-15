@@ -1,0 +1,2 @@
+(define (first car pair) (car pair))
+(let ((cons 1)) (first (lambda (p) p) cons))

@@ -1,0 +1,5 @@
+(program
+ (define f (lambda (x) r (body () r)))
+ (define g (lambda () args (body () args)))
+ (define h (lambda () (body () '42)))
+ (app f '1 '2 '3))

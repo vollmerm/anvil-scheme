@@ -1,0 +1,4 @@
+(define (f x . r) r)
+(define g (lambda args args))
+(define (h) 42)
+(f 1 2 3)

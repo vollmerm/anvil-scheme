@@ -1,0 +1,2 @@
+(define (twice f x) (f (f x)))
+(twice car (quote ((1 2) 3)))

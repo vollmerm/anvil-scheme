@@ -1,0 +1,6 @@
+(program
+ (define f
+   (lambda (x)
+     (letrec ((y (primcall + x '1)) (g (lambda (z) (primcall * y z))))
+       (app g x))))
+ (app f '2))

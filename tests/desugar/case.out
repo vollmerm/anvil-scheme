@@ -1,0 +1,5 @@
+(program
+ (let ((tmp.1 'b))
+   (if (if (primcall eq? tmp.1 'a) '#t (primcall eq? tmp.1 'b))
+     '1
+     (if (primcall eq? tmp.1 'c) '2 '3))))

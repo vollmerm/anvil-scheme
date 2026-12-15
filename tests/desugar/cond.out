@@ -1,0 +1,8 @@
+(program
+ (lambda (x)
+   (if (primcall null? x)
+     'empty
+     (let ((tmp.1 (primcall pair? x)))
+       (if tmp.1
+         (app (lambda (t) t) tmp.1)
+         (let ((tmp.2 (primcall symbol? x))) (if tmp.2 tmp.2 'other)))))))

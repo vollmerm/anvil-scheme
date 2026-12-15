@@ -1,0 +1,6 @@
+(program
+ (begin
+   '0
+   (primcall * '1 '2)
+   (primcall - '0 '3)
+   (primcall + (primcall + '1 '2) '3)))

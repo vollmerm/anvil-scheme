@@ -1,0 +1,11 @@
+(program
+ (define classify
+   (lambda (x)
+     (body
+      ()
+      (cond
+       (test (primcall null? x) (body () 'empty))
+       (test=> (primcall pair? x) (lambda (t) (body () t)))
+       (test-value (primcall symbol? x))
+       (else (body () 'other '0))))))
+ (app classify '1))

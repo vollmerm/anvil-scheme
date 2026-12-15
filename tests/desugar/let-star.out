@@ -1,0 +1,1 @@
+(program (let ((a '1)) (let ((b (primcall + a '1))) (begin a b))))

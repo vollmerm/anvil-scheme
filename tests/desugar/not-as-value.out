@@ -1,0 +1,1 @@
+(program (lambda (arg.1) (if arg.1 '#f '#t)))

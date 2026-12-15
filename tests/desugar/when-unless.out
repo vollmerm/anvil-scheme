@@ -1,0 +1,4 @@
+(program
+ (begin
+   (if (primcall null? '()) (begin '1 '2) '#f)
+   (if (primcall pair? '()) '#f '3)))

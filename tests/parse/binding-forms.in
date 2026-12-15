@@ -1,0 +1,5 @@
+(let* ((a 1) (b (+ a 1)))
+  (letrec ((even? (lambda (n) (if (= n 0) #t (odd? (- n 1)))))
+           (odd? (lambda (n) (if (= n 0) #f (even? (- n 1))))))
+    (let loop ((i a) (acc (quote ())))
+      (if (> i b) acc (loop (+ i 1) (cons (even? i) acc))))))

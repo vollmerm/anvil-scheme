@@ -1,0 +1,26 @@
+(program
+ (begin
+   (lambda ()
+     args.1
+     (letrec ((loop.2
+               (lambda (acc.3 rest.4)
+                 (if (primcall null? rest.4)
+                   acc.3
+                   (app
+                    loop.2
+                    (primcall + acc.3 (primcall car rest.4))
+                    (primcall cdr rest.4))))))
+       (app loop.2 '0 args.1)))
+   (lambda (first.5)
+     args.6
+     (if (primcall null? args.6)
+       (primcall - '0 first.5)
+       (letrec ((loop.7
+                 (lambda (acc.8 rest.9)
+                   (if (primcall null? rest.9)
+                     acc.8
+                     (app
+                      loop.7
+                      (primcall - acc.8 (primcall car rest.9))
+                      (primcall cdr rest.9))))))
+         (app loop.7 first.5 args.6))))))

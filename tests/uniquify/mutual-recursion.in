@@ -1,0 +1,4 @@
+(program
+  (define even? (lambda (n) (if (primcall = n '0) '#t (app odd? (primcall - n '1)))))
+  (define odd? (lambda (n) (if (primcall = n '0) '#f (app even? (primcall - n '1)))))
+  (app even? '10))

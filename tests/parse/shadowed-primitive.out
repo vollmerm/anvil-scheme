@@ -1,0 +1,3 @@
+(program
+ (define first (lambda (car pair) (body () (app car pair))))
+ (let ((cons '1)) (body () (app first (lambda (p) (body () p)) cons))))

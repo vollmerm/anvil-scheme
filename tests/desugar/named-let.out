@@ -1,0 +1,7 @@
+(program
+ (app
+  (letrec ((loop
+            (lambda (i)
+              (if (primcall > i '10) i (app loop (primcall + i '1))))))
+    loop)
+  '0))

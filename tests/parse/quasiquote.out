@@ -1,0 +1,28 @@
+(program
+ (let ((a '1))
+   (body
+    ()
+    (qq
+     (qq-pair
+      (qq-datum x)
+      (qq-pair
+       (qq-unquote a)
+       (qq-pair
+        (qq-pair
+         (qq-datum y)
+         (qq-pair
+          (qq-pair
+           (qq-datum quasiquote)
+           (qq-pair
+            (qq-pair
+             (qq-datum z)
+             (qq-pair
+              (qq-pair
+               (qq-datum unquote)
+               (qq-pair
+                (qq-pair (qq-datum w) (qq-pair (qq-unquote a) (qq-datum ())))
+                (qq-datum ())))
+              (qq-datum ())))
+            (qq-datum ())))
+          (qq-datum ())))
+        (qq-datum ()))))))))
