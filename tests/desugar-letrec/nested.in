@@ -1,0 +1,4 @@
+(program
+  (lambda (a.1)
+    (letrec ((f.2 (lambda () (letrec ((g.3 (lambda () (app f.2)))) (app g.3)))))
+      (app f.2))))

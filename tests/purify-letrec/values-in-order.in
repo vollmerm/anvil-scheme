@@ -1,0 +1,4 @@
+(program
+  (define a.1 '1)
+  (define b.2 (primcall + a.1 '1))
+  (primcall cons a.1 b.2))

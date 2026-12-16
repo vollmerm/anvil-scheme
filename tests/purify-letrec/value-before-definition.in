@@ -1,0 +1,4 @@
+(program
+  (define x.1 (primcall + y.2 '1))
+  (define y.2 '1)
+  x.1)

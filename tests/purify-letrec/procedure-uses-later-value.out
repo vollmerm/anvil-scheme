@@ -1,0 +1,4 @@
+(program
+ (let ((factor.2 '10))
+   (letrec ((scale.1 (lambda (x.3) (primcall * factor.2 x.3))))
+     (app scale.1 '4))))

@@ -1,0 +1,6 @@
+(program
+  (letrec ((f.1 (lambda (x.2)
+                  (begin (app f.1 x.2)
+                         (let ((y.3 (app f.1 x.2)))
+                           (if (app f.1 y.3) (app f.1 y.3) (begin '0 (app f.1 x.2))))))))
+    (app f.1 '1)))

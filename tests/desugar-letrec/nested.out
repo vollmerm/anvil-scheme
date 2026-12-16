@@ -1,0 +1,13 @@
+(program
+ (lambda (a.1)
+   (let ((f.2 (primcall box '#f)))
+     (begin
+       (primcall
+        set-box!
+        f.2
+        (lambda ()
+          (let ((g.3 (primcall box '#f)))
+            (begin
+              (primcall set-box! g.3 (lambda () (app (primcall unbox f.2))))
+              (app (primcall unbox g.3))))))
+       (app (primcall unbox f.2))))))

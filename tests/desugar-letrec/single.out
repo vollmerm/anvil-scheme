@@ -1,0 +1,5 @@
+(program
+ (let ((loop.1 (primcall box '#f)))
+   (begin
+     (primcall set-box! loop.1 (lambda (i.2) (self-tail-call loop.1 i.2)))
+     (app (primcall unbox loop.1) '0))))

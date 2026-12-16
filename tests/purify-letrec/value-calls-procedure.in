@@ -1,0 +1,5 @@
+(program
+  (define range.1 (lambda (n.4) (if (primcall = n.4 '0) '() (primcall cons n.4 (app range.1 (primcall - n.4 '1))))))
+  (define xs.2 (app range.1 '3))
+  (define head.3 (lambda () (primcall car xs.2)))
+  (app head.3))

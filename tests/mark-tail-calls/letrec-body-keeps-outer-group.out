@@ -1,0 +1,6 @@
+(program
+ (letrec ((f.1
+           (lambda (x.2)
+             (letrec ((g.3 (lambda (y.4) (self-tail-call g.3 y.4))))
+               (self-tail-call f.1 (app g.3 x.2))))))
+   (app f.1 '1)))

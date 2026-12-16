@@ -1,0 +1,5 @@
+(program
+ (letrec ((loop.1
+           (lambda (i.2)
+             (let ((step.3 (primcall + i.2 '1))) (app loop.1 step.3)))))
+   (app loop.1 '0)))

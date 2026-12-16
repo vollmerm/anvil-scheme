@@ -1,0 +1,5 @@
+(program
+ (let ((a.1 '1))
+   (letrec ((g.3 (lambda () a.1)))
+     (letrec ((f.2 (lambda () (app g.3))))
+       (let ((b.5 (app f.2))) (letrec ((unused.4 (lambda () b.5))) b.5))))))

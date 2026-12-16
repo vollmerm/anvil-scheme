@@ -1,0 +1,3 @@
+(program
+  (letrec ((loop.1 (lambda (i.2 acc.3) (if (primcall = i.2 '0) acc.3 (app loop.1 (primcall - i.2 '1) (primcall + acc.3 i.2))))))
+    (app loop.1 '10 '0)))

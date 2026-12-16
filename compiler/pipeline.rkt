@@ -5,7 +5,10 @@
          "fresh.rkt"
          "passes/parse.rkt"
          "passes/desugar.rkt"
-         "passes/uniquify.rkt")
+         "passes/uniquify.rkt"
+         "passes/purify-letrec.rkt"
+         "passes/mark-tail-calls.rkt"
+         "passes/desugar-letrec.rkt")
 
 (provide (struct-out pass)
          passes
@@ -19,7 +22,10 @@
 (define passes
   (list (pass 'parse parse values unparse-Lsrc)
         (pass 'desugar desugar parse-Lsrc unparse-Lcore)
-        (pass 'uniquify uniquify parse-Lcore unparse-Lcore)))
+        (pass 'uniquify uniquify parse-Lcore unparse-Lcore)
+        (pass 'purify-letrec purify-letrec parse-Lcore unparse-Lpure)
+        (pass 'mark-tail-calls mark-tail-calls parse-Lpure unparse-Ltail)
+        (pass 'desugar-letrec desugar-letrec parse-Ltail unparse-Lnoletrec)))
 
 (define (pass-names)
   (map pass-name passes))

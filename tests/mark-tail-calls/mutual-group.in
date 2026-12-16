@@ -1,0 +1,4 @@
+(program
+  (letrec ((even?.1 (lambda (n.3) (if (primcall = n.3 '0) '#t (app odd?.2 (primcall - n.3 '1)))))
+           (odd?.2 (lambda (n.4) (if (primcall = n.4 '0) '#f (app even?.1 (primcall - n.4 '1))))))
+    (app even?.1 '10)))

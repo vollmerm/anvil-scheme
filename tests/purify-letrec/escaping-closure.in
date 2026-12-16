@@ -1,0 +1,4 @@
+(program
+  (define handlers.1 (primcall cons (lambda () later.2) '()))
+  (define later.2 '1)
+  handlers.1)

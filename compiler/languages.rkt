@@ -5,6 +5,9 @@
 
 (provide Lsrc unparse-Lsrc parse-Lsrc
          Lcore unparse-Lcore parse-Lcore
+         Lpure unparse-Lpure parse-Lpure
+         Ltail unparse-Ltail parse-Ltail
+         Lnoletrec unparse-Lnoletrec parse-Lnoletrec
          datum?)
 
 (define (datum? x)
@@ -79,5 +82,41 @@
     (apply e0 e* ... e1)
     (app e e* ...)))
 
+(define-language Lpure
+  (terminals
+   (symbol (x))
+   (datum (d))
+   (primitive (pr)))
+  (Program (p)
+    (program e))
+  (Lambda (le)
+    (lambda (x* ...) e)
+    (lambda (x* ...) x e))
+  (Expr (e)
+    x
+    le
+    (quote d)
+    (if e0 e1 e2)
+    (begin e* ... e)
+    (let ([x* e*] ...) e)
+    (letrec ([x* le*] ...) e)
+    (primcall pr e* ...)
+    (apply e0 e* ... e1)
+    (app e e* ...)))
+
+(define-language Ltail
+  (extends Lpure)
+  (Expr (e)
+    (+ (self-tail-call x e* ...)
+       (group-tail-call x e* ...))))
+
+(define-language Lnoletrec
+  (extends Ltail)
+  (Expr (e)
+    (- (letrec ([x* le*] ...) e))))
+
 (define-parser parse-Lsrc Lsrc)
 (define-parser parse-Lcore Lcore)
+(define-parser parse-Lpure Lpure)
+(define-parser parse-Ltail Ltail)
+(define-parser parse-Lnoletrec Lnoletrec)

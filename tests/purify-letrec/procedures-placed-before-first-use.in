@@ -1,0 +1,7 @@
+(program
+  (define a.1 '1)
+  (define f.2 (lambda () (app g.3)))
+  (define g.3 (lambda () a.1))
+  (define unused.4 (lambda () b.5))
+  (define b.5 (app f.2))
+  b.5)

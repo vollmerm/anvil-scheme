@@ -1,0 +1,18 @@
+(program
+ (let ((even?.1 (primcall box '#f)) (odd?.2 (primcall box '#f)))
+   (begin
+     (primcall
+      set-box!
+      even?.1
+      (lambda (n.3)
+        (if (primcall = n.3 '0)
+          '#t
+          (group-tail-call odd?.2 (primcall - n.3 '1)))))
+     (primcall
+      set-box!
+      odd?.2
+      (lambda (n.4)
+        (if (primcall = n.4 '0)
+          '#f
+          (group-tail-call even?.1 (primcall - n.4 '1)))))
+     (app (primcall unbox even?.1) '10))))

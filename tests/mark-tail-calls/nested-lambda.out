@@ -1,0 +1,2 @@
+(program
+ (letrec ((f.1 (lambda (x.2) (lambda (y.3) (app f.1 y.3))))) (app f.1 '1)))

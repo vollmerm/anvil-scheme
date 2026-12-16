@@ -1,0 +1,7 @@
+(program
+ (letrec ((f.1
+           (lambda (x.3)
+             (let ((y.4 (primcall + x.3 '1)))
+               (letrec ((g.5 (lambda (z.6) (primcall * y.4 z.6))))
+                 (app g.5 x.3))))))
+   (app f.1 '2)))

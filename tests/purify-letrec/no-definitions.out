@@ -1,0 +1,1 @@
+(program (primcall + '1 '2))

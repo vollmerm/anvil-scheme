@@ -1,0 +1,2 @@
+(program
+ (let ((a.1 '1)) (let ((b.2 (primcall + a.1 '1))) (primcall cons a.1 b.2))))

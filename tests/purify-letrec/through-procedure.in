@@ -1,0 +1,5 @@
+(program
+  (define x.1 (app f.2))
+  (define f.2 (lambda () y.3))
+  (define y.3 '1)
+  x.1)
