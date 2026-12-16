@@ -8,7 +8,9 @@
          "passes/uniquify.rkt"
          "passes/purify-letrec.rkt"
          "passes/mark-tail-calls.rkt"
-         "passes/desugar-letrec.rkt")
+         "passes/desugar-letrec.rkt"
+         "passes/closure-convert.rkt"
+         "passes/anf-convert.rkt")
 
 (provide (struct-out pass)
          passes
@@ -25,7 +27,9 @@
         (pass 'uniquify uniquify parse-Lcore unparse-Lcore)
         (pass 'purify-letrec purify-letrec parse-Lcore unparse-Lpure)
         (pass 'mark-tail-calls mark-tail-calls parse-Lpure unparse-Ltail)
-        (pass 'desugar-letrec desugar-letrec parse-Ltail unparse-Lnoletrec)))
+        (pass 'desugar-letrec desugar-letrec parse-Ltail unparse-Lnoletrec)
+        (pass 'closure-convert closure-convert parse-Lnoletrec unparse-Lclosure)
+        (pass 'anf-convert anf-convert parse-Lclosure unparse-Lanf)))
 
 (define (pass-names)
   (map pass-name passes))
@@ -35,7 +39,7 @@
       (error 'anvil "unknown pass: ~a" name)))
 
 (define (run-pass p input)
-  (parameterize ([current-name-counter (box 0)])
+  (parameterize ([current-name-counter (box (largest-generated-suffix input))])
     ((pass-write-output p) ((pass-run p) ((pass-read-input p) input)))))
 
 (define (compile-program forms

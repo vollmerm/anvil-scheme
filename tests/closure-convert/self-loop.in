@@ -1,0 +1,6 @@
+(program
+  (lambda (n.1)
+    (let ((loop.2 (primcall box '#f)))
+      (begin
+        (primcall set-box! loop.2 (lambda (i.3) (if (primcall > i.3 n.1) i.3 (self-tail-call loop.2 (primcall + i.3 '1)))))
+        (app (primcall unbox loop.2) '0)))))

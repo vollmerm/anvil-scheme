@@ -1,0 +1,1 @@
+(program (let ((x.1 '5)) (if (primcall < x.1 '0) '0 x.1)))

@@ -1,0 +1,17 @@
+(program
+ (let ((len.1 (primcall box '#f)))
+   (begin
+     (primcall
+      set-box!
+      len.1
+      (make-closure
+       (lambda (len.3)
+         (l.2)
+         (if (primcall null? l.2)
+           '0
+           (primcall
+            +
+            '1
+            (closure-call (primcall unbox len.3) (primcall cdr l.2)))))
+       len.1))
+     (closure-call (primcall unbox len.1) '(1 2)))))

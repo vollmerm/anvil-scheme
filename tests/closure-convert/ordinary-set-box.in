@@ -1,0 +1,5 @@
+(program
+  (lambda (b.1 y.2)
+    (begin
+      (primcall set-box! b.1 (lambda () y.2))
+      (app (primcall unbox b.1)))))

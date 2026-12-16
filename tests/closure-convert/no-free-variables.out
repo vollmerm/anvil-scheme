@@ -1,0 +1,1 @@
+(program (closure-call (make-closure (lambda () (x.1) x.1)) '1))

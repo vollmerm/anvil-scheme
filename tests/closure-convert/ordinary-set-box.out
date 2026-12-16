@@ -1,0 +1,7 @@
+(program
+ (make-closure
+  (lambda ()
+    (b.1 y.2)
+    (begin
+      (primcall set-box! b.1 (make-closure (lambda (y.3) () y.3) y.2))
+      (closure-call (primcall unbox b.1))))))

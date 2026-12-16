@@ -1,0 +1,32 @@
+(program
+ ((procedure
+   even?.12
+   (k.7 m.8)
+   (n.5)
+   (let tmp.14 (primcall = n.5 k.7)
+     (if tmp.14
+       (return '#t)
+       (let tmp.15 (primcall - n.5 '1)
+         (direct-tail-call odd?.13 k.7 m.8 tmp.15)))))
+  (procedure
+   odd?.13
+   (k.9 m.10)
+   (n.6)
+   (let tmp.16 (primcall = n.6 m.10)
+     (if tmp.16
+       (return '#f)
+       (let tmp.17 (primcall - n.6 '1)
+         (direct-tail-call even?.12 k.9 m.10 tmp.17)))))
+  (procedure
+   lambda.11
+   ()
+   (k.1 m.2)
+   (let even?.3 (primcall box '#f)
+     (let odd?.4 (primcall box '#f)
+       (let closure.18 (make-closure even?.12 k.1 m.2)
+         (let tmp.19 (primcall set-box! even?.3 closure.18)
+           (let closure.20 (make-closure odd?.13 k.1 m.2)
+             (let tmp.21 (primcall set-box! odd?.4 closure.20)
+               (let tmp.22 (primcall unbox even?.3)
+                 (tail-call tmp.22 '10))))))))))
+ (let tmp.23 (make-closure lambda.11) (return tmp.23)))

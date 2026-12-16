@@ -1,0 +1,22 @@
+(program
+ ((procedure
+   loop.6
+   (n.4)
+   (i.8)
+   (loop
+    loop.7
+    (i.3)
+    (let tmp.9 (primcall > i.3 n.4)
+      (if tmp.9
+        (return i.3)
+        (let tmp.10 (primcall + i.3 '1) (jump loop.7 tmp.10))))
+    (jump loop.7 i.8)))
+  (procedure
+   lambda.5
+   ()
+   (n.1)
+   (let loop.2 (primcall box '#f)
+     (let tmp.11 (make-closure loop.6 n.1)
+       (let tmp.12 (primcall set-box! loop.2 tmp.11)
+         (let tmp.13 (primcall unbox loop.2) (tail-call tmp.13 '0)))))))
+ (let tmp.14 (make-closure lambda.5) (return tmp.14)))

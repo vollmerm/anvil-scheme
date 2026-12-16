@@ -1,0 +1,6 @@
+(program
+ ((procedure add.6 (k.4) (x.3) (let tmp.7 (primcall + x.3 k.4) (return tmp.7)))
+  (procedure lambda.8 () (f.5) (tail-call f.5 '2)))
+ (let k.1 '1
+   (let add.2 (make-closure add.6 k.1)
+     (let tmp.9 (make-closure lambda.8) (tail-call tmp.9 add.2)))))

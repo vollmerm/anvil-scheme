@@ -1,0 +1,9 @@
+(program
+ ()
+ (let x.1 '5
+   (join
+    join.2
+    (tmp.3)
+    (let tmp.5 (primcall + '1 tmp.3) (return tmp.5))
+    (let tmp.4 (primcall < x.1 '0)
+      (if tmp.4 (jump join.2 '0) (jump join.2 x.1))))))

@@ -1,0 +1,17 @@
+(program
+ (make-closure
+  (lambda ()
+    (n.1)
+    (let ((loop.2 (primcall box '#f)))
+      (begin
+        (primcall
+         set-box!
+         loop.2
+         (make-closure
+          (lambda (n.4)
+            (i.3)
+            (if (primcall > i.3 n.4)
+              i.3
+              (self-tail-call loop.2 (primcall + i.3 '1))))
+          n.1))
+        (closure-call (primcall unbox loop.2) '0))))))

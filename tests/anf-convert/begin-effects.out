@@ -1,0 +1,5 @@
+(program
+ ()
+ (let b.1 (primcall box '0)
+   (let tmp.2 (primcall set-box! b.1 '1)
+     (let tmp.3 (primcall unbox b.1) (return tmp.3)))))

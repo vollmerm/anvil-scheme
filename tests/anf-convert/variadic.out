@@ -1,0 +1,8 @@
+(program
+ ((procedure
+   lambda.5
+   (k.4)
+   (x.2)
+   rest.3
+   (let tmp.6 (primcall cons k.4 rest.3) (return tmp.6))))
+ (let k.1 '0 (let tmp.7 (make-closure lambda.5 k.1) (return tmp.7))))

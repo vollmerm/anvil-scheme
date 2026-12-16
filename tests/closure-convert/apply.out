@@ -1,0 +1,1 @@
+(program (make-closure (lambda () (f.1 args.2) (closure-apply f.1 '1 args.2))))

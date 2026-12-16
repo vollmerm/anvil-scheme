@@ -1,0 +1,21 @@
+(program
+ (make-closure
+  (lambda ()
+    (k.1 m.2)
+    (let ((even?.3 (primcall box '#f)) (odd?.4 (primcall box '#f)))
+      (begin
+        (group-closures
+         (k.1 m.2)
+         ((even?.3
+           (lambda (k.7 m.8)
+             (n.5)
+             (if (primcall = n.5 k.7)
+               '#t
+               (group-tail-call odd?.4 (primcall - n.5 '1)))))
+          (odd?.4
+           (lambda (k.9 m.10)
+             (n.6)
+             (if (primcall = n.6 m.10)
+               '#f
+               (group-tail-call even?.3 (primcall - n.6 '1)))))))
+        (closure-call (primcall unbox even?.3) '10))))))

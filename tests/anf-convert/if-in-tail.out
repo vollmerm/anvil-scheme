@@ -1,0 +1,4 @@
+(program
+ ()
+ (let x.1 '5
+   (let tmp.2 (primcall < x.1 '0) (if tmp.2 (return '0) (return x.1)))))
