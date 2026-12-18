@@ -4,6 +4,8 @@
          racket/pretty
          "compiler/pipeline.rkt"
          "compiler/read.rkt"
+         "compiler/languages.rkt"
+         "compiler/interpret.rkt"
          "compiler/cons/lattice.rkt")
 
 (provide main)
@@ -12,6 +14,7 @@
   (define stop-after (car (reverse (pass-names))))
   (define dump-after '())
   (define shape-depth (current-shape-depth))
+  (define run? #f)
   (define (pass-argument s)
     (define name (string->symbol s))
     (unless (memq name (pass-names))
@@ -36,6 +39,8 @@
       (set! stop-after (pass-argument pass))]
      [("--shape-depth") k "How deeply the cons analysis describes nested pairs"
       (set! shape-depth (depth-argument k))]
+     [("--run") "Run the compiled program and print its value"
+      (set! run? #t)]
      #:args (source-file) source-file))
   (define (show name program)
     (when (memq name dump-after)
@@ -46,5 +51,11 @@
     (with-handlers ([exn:fail? (lambda (e) (raise-user-error (exn-message e)))])
       (parameterize ([current-shape-depth shape-depth])
         (compile-program (read-program-file file) #:stop-after stop-after #:observe show))))
-  (when (null? dump-after)
-    (pretty-write result)))
+  (cond
+    [run?
+     (unless (memq stop-after (member 'anf-convert (pass-names)))
+       (raise-user-error 'anvil "--run needs the program in Lanf, so compilation must reach anf-convert"))
+     (with-handlers ([exn:fail? (lambda (e) (raise-user-error (exn-message e)))])
+       (pretty-write (interpret (parse-Lanf result))))]
+    [(null? dump-after)
+     (pretty-write result)]))
