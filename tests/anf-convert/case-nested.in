@@ -1,0 +1,1 @@
+(program (let ((x.1 '(1 2))) (if (primcall pair? x.1) (if (primcall pair? (primcall cdr x.1)) (primcall car (primcall cdr x.1)) x.1) '#f)))

@@ -1,0 +1,15 @@
+(program
+ ((procedure
+   f.1
+   ()
+   (x.2 b.3)
+   (join
+    j.5
+    (p.6)
+    (let a.7 (primcall unsafe-car p.6)
+      (let d.8 x.2 (let r.9 (primcall cons a.7 d.8) (return r.9))))
+    (if b.3
+      (let q.10 (primcall cons x.2 '1)
+        (let z.11 (primcall cons q.10 x.2) (jump j.5 z.11)))
+      (return '#f)))))
+ (let c.12 (make-closure f.1) (return c.12)))

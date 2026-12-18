@@ -145,7 +145,7 @@
   (terminals
    (symbol (x f k))
    (datum (d))
-   (primitive (pr)))
+   (operation (pr)))
   (Program (p)
     (program (proc* ...) e))
   (Procedure (proc)
@@ -166,6 +166,8 @@
     (loop k (x* ...) e0 e1)
     (jump k a* ...)
     (if a e0 e1)
+    (case-pair a (x0 e0) (x1 e1))
+    (case-null a (x0 e0) (x1 e1))
     (return a)
     (tail-call a a* ...)
     (tail-apply a0 a* ... a1)

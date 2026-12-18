@@ -1,0 +1,11 @@
+(program
+ ()
+ (let l.1 '()
+   (join
+    join.2
+    (tmp.3)
+    (let tmp.7 (primcall cons tmp.3 l.1) (return tmp.7))
+    (case-null
+     l.1
+     (l.4 (jump join.2 '0))
+     (l.5 (let tmp.6 (primcall car l.5) (jump join.2 tmp.6)))))))

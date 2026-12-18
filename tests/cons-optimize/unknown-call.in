@@ -1,0 +1,7 @@
+(program
+  ((procedure f.1 () (g.2)
+     (let v.3 (closure-call g.2 '1)
+       (case-null v.3
+         (v.4 (return '0))
+         (v.5 (let a.6 (primcall car v.5) (return a.6)))))))
+  (let c.7 (make-closure f.1) (return c.7)))

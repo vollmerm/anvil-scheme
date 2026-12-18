@@ -1,0 +1,4 @@
+(program ()
+  (join j.1 (a.2) (return a.2)
+    (join j.3 (b.4) (jump j.1 b.4)
+      (jump j.3 '7))))

@@ -1,0 +1,8 @@
+(program
+  ((procedure f.1 () (x.2 g.3)
+     (let a.4 (primcall car x.2)
+       (let s.5 (primcall + x.2 '1)
+         (let r.6 (closure-call g.3 x.2)
+           (let b.7 (primcall box '0)
+             (let t.8 (primcall set-box! b.7 x.2) (return '0))))))))
+  (let c.9 (make-closure f.1) (return c.9)))

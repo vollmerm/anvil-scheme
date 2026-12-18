@@ -6,7 +6,7 @@
 
 (provide anf-convert)
 
-(struct context (loop group captures))
+(struct context (loop group captures renames))
 
 (define (self-looping? e)
   (nanopass-case (Lclosure Expr) e
@@ -23,6 +23,20 @@
     [(closure-call ,e ,e* ...) #t]
     [(closure-apply ,e0 ,e* ... ,e1) #t]
     [else #f]))
+
+(define (type-test e)
+  (nanopass-case (Lclosure Expr) e
+    [(primcall ,pr ,e* ...)
+     (and (memq pr '(pair? null?)) (= (length e*) 1) (cons pr (car e*)))]
+    [else #f]))
+
+(define (rename ctx x)
+  (hash-ref (context-renames ctx) x x))
+
+(define (narrow ctx x y)
+  (if x
+      (struct-copy context ctx [renames (hash-set (context-renames ctx) x y)])
+      ctx))
 
 (define (variable-name e)
   (nanopass-case (Lclosure Expr) e
@@ -47,6 +61,28 @@
           (rest)
           (Named (car es) (car xs) ctx
                  (lambda () (bindings (cdr xs) (cdr es) ctx rest)))))
+    (define (branch test ctx then else)
+      (define case-kind (type-test test))
+      (with-output-language (Lanf Expr)
+        (if case-kind
+            (let ([subject (cdr case-kind)])
+              (Value subject ctx
+                     (lambda (a)
+                       (define base (if (symbol? a) a 'tmp))
+                       (define x0 (fresh base))
+                       (define x1 (fresh base))
+                       (define source (variable-name subject))
+                       (define e0 (then (narrow ctx source x0)))
+                       (define e1 (else (narrow ctx source x1)))
+                       (if (eq? (car case-kind) 'pair?)
+                           `(case-pair ,a (,x0 ,e0) (,x1 ,e1))
+                           `(case-null ,a (,x0 ,e0) (,x1 ,e1))))
+                     'lambda))
+            (Value test ctx
+                   (lambda (a)
+                     (define e0 (then ctx))
+                     `(if ,a ,e0 ,(else ctx)))
+                   'lambda))))
     (define (atoms es ctx k [hints '()])
       (let loop ([es es] [hints hints] [done '()])
         (if (null? es)
@@ -57,7 +93,7 @@
 
   (Program : Program (p) -> Program ()
     [(program ,e)
-     (define main (Tail e (context #f (hasheq) '())))
+     (define main (Tail e (context #f (hasheq) '() (hasheq))))
      `(program (,(reverse procedures) ...) ,main)])
 
   (Code : Code (cd name group) -> Procedure ()
@@ -65,10 +101,10 @@
      (if (self-looping? e)
          (let ([k (fresh 'loop)] [params (map fresh x1*)])
            `(procedure ,name (,x0* ...) (,params ...)
-              (loop ,k (,x1* ...) ,(Tail e (context k group x0*)) (jump ,k ,params ...))))
-         `(procedure ,name (,x0* ...) (,x1* ...) ,(Tail e (context #f group x0*))))]
+              (loop ,k (,x1* ...) ,(Tail e (context k group x0* (hasheq))) (jump ,k ,params ...))))
+         `(procedure ,name (,x0* ...) (,x1* ...) ,(Tail e (context #f group x0* (hasheq)))))]
     [(lambda (,x0* ...) (,x1* ...) ,x ,e)
-     `(procedure ,name (,x0* ...) (,x1* ...) ,x ,(Tail e (context #f group x0*)))])
+     `(procedure ,name (,x0* ...) (,x1* ...) ,x ,(Tail e (context #f group x0* (hasheq))))])
 
   (Rhs : Expr (e ctx hint k) -> Expr ()
     [(primcall ,pr ,e* ...)
@@ -114,23 +150,20 @@
                     (k (in-context Atom `(quote #f)))
                     (let ([closure (fresh 'closure)] [ignored (fresh 'tmp)])
                       `(let ,closure (make-closure ,(car names) ,values ...)
-                         (let ,ignored (primcall set-box! ,(car x*) ,closure)
+                         (let ,ignored (primcall set-box! ,(rename ctx (car x*)) ,closure)
                            ,(loop (cdr x*) (cdr names)))))))))]
     [else (error 'anf-convert "not a group: ~s" (unparse-Lclosure e))])
 
   (Value : Expr (e ctx k hint) -> Expr ()
-    [,x (k x)]
+    [,x (k (rename ctx x))]
     [(quote ,d) (k (in-context Atom `(quote ,d)))]
     [(if ,e0 ,e1 ,e2)
      (define j (fresh 'join))
      (define y (fresh 'tmp))
      `(join ,j (,y) ,(k y)
-        ,(Value e0 ctx
-                (lambda (a)
-                  `(if ,a
-                       ,(Value e1 ctx (lambda (a1) `(jump ,j ,a1)) hint)
-                       ,(Value e2 ctx (lambda (a2) `(jump ,j ,a2)) hint)))
-                'lambda))]
+        ,(branch e0 ctx
+                 (lambda (ctx) (Value e1 ctx (lambda (a1) `(jump ,j ,a1)) hint))
+                 (lambda (ctx) (Value e2 ctx (lambda (a2) `(jump ,j ,a2)) hint))))]
     [(begin ,e* ... ,e) (sequence e* ctx (lambda () (Value e ctx k hint)))]
     [(let ([,x* ,e*] ...) ,e) (bindings x* e* ctx (lambda () (Value e ctx k hint)))]
     [(group-closures (,e* ...) ([,x* ,cd*] ...)) (Group e ctx k)]
@@ -138,7 +171,7 @@
 
   (Tail : Expr (e ctx) -> Expr ()
     [(if ,e0 ,e1 ,e2)
-     (Value e0 ctx (lambda (a) `(if ,a ,(Tail e1 ctx) ,(Tail e2 ctx))) 'lambda)]
+     (branch e0 ctx (lambda (ctx) (Tail e1 ctx)) (lambda (ctx) (Tail e2 ctx)))]
     [(begin ,e* ... ,e) (sequence e* ctx (lambda () (Tail e ctx)))]
     [(let ([,x* ,e*] ...) ,e) (bindings x* e* ctx (lambda () (Tail e ctx)))]
     [(closure-call ,e ,e* ...)
@@ -153,5 +186,7 @@
     [(group-tail-call ,x ,e* ...)
      (define target (hash-ref (context-group ctx) x))
      (atoms e* ctx
-            (lambda (as) `(direct-tail-call ,target ,(append (context-captures ctx) as) ...)))]
+            (lambda (as) `(direct-tail-call ,target
+                                ,(append (map (lambda (c) (rename ctx c)) (context-captures ctx)) as)
+                                ...)))]
     [else (Value e ctx (lambda (a) `(return ,a)) 'lambda)]))

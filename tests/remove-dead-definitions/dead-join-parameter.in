@@ -1,0 +1,7 @@
+(program
+  ((procedure f.1 () (b.2 x.3)
+     (join j.4 (u.5 v.6) (return v.6)
+       (if b.2
+           (let p.7 (primcall cons x.3 '1) (jump j.4 p.7 x.3))
+           (jump j.4 '0 '1)))))
+  (let c.8 (make-closure f.1) (return c.8)))

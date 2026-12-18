@@ -1,0 +1,14 @@
+(program
+ ()
+ (let x.1 '(1 2)
+   (case-pair
+    x.1
+    (x.2
+     (let tmp.4 (primcall cdr x.2)
+       (case-pair
+        tmp.4
+        (tmp.5
+         (let tmp.7 (primcall cdr x.2)
+           (let tmp.8 (primcall car tmp.7) (return tmp.8))))
+        (tmp.6 (return x.2)))))
+    (x.3 (return '#f)))))

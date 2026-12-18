@@ -1,0 +1,9 @@
+(program ()
+  (let tmp.2 (primcall cons '2 '())
+    (let x.1 (primcall cons '1 tmp.2)
+      (case-pair x.1
+        (x.3 (let tmp.5 (primcall car x.3)
+               (let tmp.6 (primcall cdr x.3)
+                 (let tmp.7 (primcall car tmp.6)
+                   (let tmp.8 (primcall + tmp.5 tmp.7) (return tmp.8))))))
+        (x.4 (return '0))))))

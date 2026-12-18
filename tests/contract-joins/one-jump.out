@@ -1,0 +1,8 @@
+(program
+ ()
+ (let x.1 '5
+   (let t.6 (primcall < x.1 '0)
+     (if t.6
+       (return '0)
+       (let y.3 x.1
+         (let z.4 '1 (let s.5 (primcall + y.3 z.4) (return s.5))))))))

@@ -1,0 +1,6 @@
+(program ()
+  (let x.1 '(1 2)
+    (let a.2 (primcall car x.1)
+      (let d.3 (primcall cdr x.1)
+        (let s.4 (primcall symbol? a.2)
+          (let r.5 (primcall cons s.4 d.3) (return r.5)))))))

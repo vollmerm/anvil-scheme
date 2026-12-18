@@ -1,0 +1,10 @@
+(program
+  ((procedure f.1 () (n.2)
+     (loop k.3 (i.4 acc.5)
+       (let t.6 (primcall = i.4 '0)
+         (if t.6
+             (return i.4)
+             (let acc.7 (primcall cons i.4 acc.5)
+               (let i.8 (primcall - i.4 '1) (jump k.3 i.8 acc.7)))))
+       (jump k.3 n.2 '()))))
+  (let c.9 (make-closure f.1) (return c.9)))

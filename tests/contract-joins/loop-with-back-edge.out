@@ -1,0 +1,8 @@
+(program
+ ()
+ (loop
+  k.1
+  (i.2)
+  (let t.3 (primcall = i.2 '0)
+    (if t.3 (return i.2) (let u.4 (primcall - i.2 '1) (jump k.1 u.4))))
+  (jump k.1 '10)))

@@ -10,7 +10,11 @@
          "passes/mark-tail-calls.rkt"
          "passes/desugar-letrec.rkt"
          "passes/closure-convert.rkt"
-         "passes/anf-convert.rkt")
+         "passes/anf-convert.rkt"
+         "passes/cons-optimize.rkt"
+         "passes/contract-joins.rkt"
+         "passes/propagate-copies.rkt"
+         "passes/remove-dead-definitions.rkt")
 
 (provide (struct-out pass)
          passes
@@ -29,7 +33,11 @@
         (pass 'mark-tail-calls mark-tail-calls parse-Lpure unparse-Ltail)
         (pass 'desugar-letrec desugar-letrec parse-Ltail unparse-Lnoletrec)
         (pass 'closure-convert closure-convert parse-Lnoletrec unparse-Lclosure)
-        (pass 'anf-convert anf-convert parse-Lclosure unparse-Lanf)))
+        (pass 'anf-convert anf-convert parse-Lclosure unparse-Lanf)
+        (pass 'cons-optimize cons-optimize parse-Lanf unparse-Lanf)
+        (pass 'contract-joins contract-joins parse-Lanf unparse-Lanf)
+        (pass 'propagate-copies propagate-copies parse-Lanf unparse-Lanf)
+        (pass 'remove-dead-definitions remove-dead-definitions parse-Lanf unparse-Lanf)))
 
 (define (pass-names)
   (map pass-name passes))

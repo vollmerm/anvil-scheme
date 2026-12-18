@@ -1,0 +1,7 @@
+(program
+ ()
+ (let x.1 (primcall cons '1 '2)
+   (case-pair
+    x.1
+    (x.2 (let tmp.4 (primcall car x.2) (return tmp.4)))
+    (x.3 (return x.3)))))

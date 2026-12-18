@@ -1,0 +1,11 @@
+(program
+ ((procedure
+   f.1
+   ()
+   (b.2 x.3)
+   (join
+    j.4
+    (v.6)
+    (let n.5 '1 (let r.7 '2 (let s.8 (primcall cons r.7 v.6) (return s.8))))
+    (if b.2 (jump j.4 x.3) (jump j.4 b.2)))))
+ (let c.9 (make-closure f.1) (return c.9)))

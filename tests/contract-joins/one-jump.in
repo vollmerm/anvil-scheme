@@ -1,0 +1,4 @@
+(program ()
+  (let x.1 '5
+    (join j.2 (y.3 z.4) (let s.5 (primcall + y.3 z.4) (return s.5))
+      (let t.6 (primcall < x.1 '0) (if t.6 (return '0) (jump j.2 x.1 '1))))))

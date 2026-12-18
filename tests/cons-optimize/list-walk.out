@@ -1,0 +1,19 @@
+(program
+ ((procedure
+   sum.1
+   ()
+   (n.2)
+   (let t.3 (primcall cons n.2 '())
+     (let l.4 (primcall cons '1 t.3)
+       (loop
+        k.5
+        (xs.6 acc.7)
+        (case-null
+         xs.6
+         (xs.8 (return acc.7))
+         (xs.9
+          (let a.10 (primcall unsafe-car xs.9)
+            (let r.11 (primcall unsafe-cdr xs.9)
+              (let acc.12 (primcall + acc.7 a.10) (jump k.5 r.11 acc.12))))))
+        (jump k.5 l.4 '0))))))
+ (let c.13 (make-closure sum.1) (return c.13)))

@@ -1,6 +1,7 @@
 #lang racket/base
 
 (provide primitive?
+         operation?
          variadic-primitive?
          primitive-arity
          primitive-minimum-arity
@@ -47,6 +48,9 @@
 
 (define (primitive? x)
   (and (symbol? x) (hash-has-key? primitive-table x)))
+
+(define (operation? x)
+  (or (primitive? x) (eq? x 'unsafe-car) (eq? x 'unsafe-cdr)))
 
 (define (variadic-primitive? pr)
   (variadic? (hash-ref primitive-table pr)))

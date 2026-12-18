@@ -1,0 +1,1 @@
+(program (if (primcall pair? '(1)) '1 '2))

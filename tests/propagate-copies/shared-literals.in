@@ -1,0 +1,2 @@
+(program ()
+  (let l.1 '(1 2) (let s.2 '"text" (let t.3 (primcall eq? l.1 l.1) (let u.4 (primcall cons s.2 t.3) (return u.4))))))

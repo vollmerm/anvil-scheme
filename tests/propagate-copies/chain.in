@@ -1,0 +1,4 @@
+(program
+  ((procedure f.1 () (x.2)
+     (let y.3 x.2 (let z.4 y.3 (let r.5 (primcall cons z.4 y.3) (return r.5))))))
+  (let c.6 (make-closure f.1) (return c.6)))

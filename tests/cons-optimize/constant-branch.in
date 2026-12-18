@@ -1,0 +1,5 @@
+(program ()
+  (let t.1 (primcall < '1 '2)
+    (if t.1
+        (let u.2 (primcall + '1 '2) (return u.2))
+        (let v.3 (primcall car '5) (return v.3)))))

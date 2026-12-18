@@ -1,0 +1,10 @@
+(program
+ ((procedure
+   f.1
+   ()
+   (x.2)
+   (case-pair
+    x.2
+    (y.4 (let a.6 (primcall unsafe-car x.2) (return a.6)))
+    (y.5 (return x.2)))))
+ (let c.7 (make-closure f.1) (return c.7)))
