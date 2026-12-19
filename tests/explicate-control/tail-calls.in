@@ -1,0 +1,9 @@
+(program
+ ((procedure g.1 (y.2) (x.3) xs.4
+    (let s.5 (primcall + x.3 y.2)
+      (tail-apply x.3 s.5 xs.4)))
+  (procedure h.6 () (f.7)
+    (let v.8 (closure-call f.7 '1)
+      (tail-call f.7 v.8))))
+ (let c.9 (make-closure g.1 '2)
+   (direct-tail-call h.6 c.9)))

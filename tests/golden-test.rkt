@@ -30,16 +30,19 @@
   (define name (format "~a/~a" (pass-name p) (file-name-from-path file)))
   (define input (read-input (pass-name p) file))
   (define expected-output (sibling file #".out"))
+  (define expected-assembly (sibling file #".s"))
   (define expected-error (sibling file #".err"))
   (test-case name
     (cond
       [(file-exists? expected-output)
        (check-equal? (run-pass p input) (file->value expected-output))]
+      [(file-exists? expected-assembly)
+       (check-equal? (run-pass p input) (file->string expected-assembly))]
       [(file-exists? expected-error)
        (define message (string-trim (file->string expected-error)))
        (check-exn (lambda (e) (and (exn:fail? e) (string-contains? (exn-message e) message)))
                   (lambda () (run-pass p input)))]
-      [else (fail (format "~a has neither a .out nor an .err file" name))])))
+      [else (fail (format "~a has no .out, .s or .err file" name))])))
 
 (define (check-program file)
   (test-case (format "programs/~a" (file-name-from-path file))

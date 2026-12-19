@@ -1,0 +1,12 @@
+(program
+ main
+ ()
+ ()
+ ((procedure main
+    ((block entry.1
+       ((move a.2 (reg x0))
+        (move b.3 a.2)
+        (move c.4 b.3)
+        (store a.2 c.4 7)
+        (move (reg x0) c.4)
+        (return)))))))

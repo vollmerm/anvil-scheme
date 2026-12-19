@@ -1,0 +1,33 @@
+(program
+ main
+ ("x")
+ ()
+ ((procedure
+   main
+   ((block
+     entry.1
+     ((move (reg x0) (imm 8))
+      (move (reg x1) (imm 16))
+      (call-runtime anvil_cons (x0 x1))
+      (move p.2 (reg x0))
+      (load a.3 p.2 7)
+      (load d.4 p.2 15)
+      (equal-set e.5 a.3 d.4)
+      (tag-set f.6 p.2 1)
+      (equal-set g.7 p.2 (imm 20))
+      (equal-set h.8 e.5 (imm 36))
+      (tag-set i.9 (imm 5) 5)
+      (move (reg x0) p.2)
+      (call-runtime anvil_car (x0))
+      (move j.10 (reg x0))
+      (move (reg x0) a.3)
+      (move (reg x1) d.4)
+      (call-runtime anvil_add (x0 x1))
+      (move k.11 (reg x0))
+      (move (reg x0) v.13)
+      (move (reg x1) (imm 0))
+      (move (reg x2) k.11)
+      (call-runtime anvil_vector_set (x0 x1 x2))
+      (move l.12 (reg x0))
+      (move (reg x0) j.10)
+      (return)))))))

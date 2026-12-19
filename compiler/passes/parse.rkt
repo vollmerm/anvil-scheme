@@ -127,7 +127,7 @@
       [`(else ,body ..1) `(else ,(Body body env s))]
       [`(,(? list? ds) ,body ..1)
        (for ([d ds])
-         (unless (or (symbol? d) (number? d) (boolean? d) (char? d) (null? d))
+         (unless (or (symbol? d) (fixnum-value? d) (boolean? d) (char? d) (null? d))
            (syntax-error "case keys must be symbols or immediates" d)))
        `(keys (,ds ...) ,(Body body env s))]
       [_ (syntax-error "malformed case clause" s)]))
@@ -154,6 +154,8 @@
   (Expr : * (s env) -> Expr ()
     (cond
       [(symbol? s) (Variable s env)]
+      [(and (number? s) (not (fixnum-value? s)))
+       (syntax-error "only integers between -2^60 and 2^60 are supported" s)]
       [(or (number? s) (boolean? s) (char? s) (string? s)) `(quote ,s)]
       [(and (pair? s) (list? s))
        (define head (form-head env s))

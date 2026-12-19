@@ -1,0 +1,28 @@
+(program
+ main
+ ()
+ ()
+ ((procedure main
+    ((block entry.1
+       ((move n.2 (reg x0))
+        (move i.3 n.2)
+        (move acc.4 (imm 0))
+        (jump loop.5)))
+     (block loop.5
+       ((equal-set t.6 i.3 (imm 0))
+        (branch-equal t.6 (imm 36) body.7 done.8)))
+     (block body.7
+       ((move (reg x0) acc.4)
+        (move (reg x1) i.3)
+        (call-runtime anvil_add (x0 x1))
+        (move s.9 (reg x0))
+        (move (reg x0) i.3)
+        (move (reg x1) (imm 8))
+        (call-runtime anvil_subtract (x0 x1))
+        (move j.10 (reg x0))
+        (move acc.4 s.9)
+        (move i.3 j.10)
+        (jump loop.5)))
+     (block done.8
+       ((move (reg x0) acc.4)
+        (return)))))))

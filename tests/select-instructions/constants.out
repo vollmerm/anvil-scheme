@@ -1,0 +1,25 @@
+(program
+ main
+ ("apple" "banana")
+ ((characters string.13 "hi")
+  (characters string.17 "x")
+  (words pair.16 2 5 (address string.17 7))
+  (words pair.15 2 (address pair.16 1) 20)
+  (words pair.14 2 8 (address pair.15 1)))
+ ((procedure
+   main
+   ((block
+     entry.1
+     ((move a.2 (imm 336))
+      (move b.3 (imm -8))
+      (move c.4 (imm 52))
+      (move d.5 (imm 36))
+      (move e.6 (imm 20))
+      (move f.7 (imm 24844))
+      (move g.8 (imm 5))
+      (move h.9 (imm 13))
+      (move i.10 (imm 5))
+      (move j.11 (address string.13 7))
+      (move k.12 (address pair.14 1))
+      (move (reg x0) k.12)
+      (return)))))))

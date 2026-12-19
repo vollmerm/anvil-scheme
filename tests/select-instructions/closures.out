@@ -1,0 +1,49 @@
+(program
+ main
+ ()
+ ((words pair.14 2 16 20))
+ ((procedure
+   add.1
+   ((block
+     entry.4
+     ((move n.2 (reg x0))
+      (move x.3 (reg x1))
+      (move (reg x0) n.2)
+      (move (reg x1) x.3)
+      (call-runtime anvil_add (x0 x1))
+      (move s.5 (reg x0))
+      (move (reg x0) s.5)
+      (return)))))
+  (procedure
+   add.1/entry
+   ((block
+     entry.10
+     ((check-argument-count 1)
+      (move x.11 (reg x0))
+      (move closure.13 (reg x15))
+      (load n.12 closure.13 13)
+      (move (reg x0) n.12)
+      (move (reg x1) x.11)
+      (tail-procedure add.1 (x0 x1))))))
+  (procedure
+   main
+   ((block
+     entry.6
+     ((move (reg x0) (address add.1/entry 0))
+      (move (reg x1) (imm 1))
+      (call-runtime anvil_alloc_closure (x0 x1))
+      (move c.7 (reg x0))
+      (store (imm 80) c.7 13)
+      (move (reg x0) (imm 8))
+      (move (reg x15) c.7)
+      (move (reg x14) (imm 8))
+      (call-closure (x0 x14 x15))
+      (move v.8 (reg x0))
+      (move (reg x0) c.7)
+      (move (reg x1) (address pair.14 1))
+      (call-runtime anvil_apply (x0 x1))
+      (move w.9 (reg x0))
+      (move (reg x0) w.9)
+      (move (reg x15) c.7)
+      (move (reg x14) (imm 8))
+      (tail-closure (x0 x14 x15))))))))

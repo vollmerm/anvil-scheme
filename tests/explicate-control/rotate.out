@@ -1,0 +1,18 @@
+(program
+ main
+ ((procedure
+   main
+   ()
+   ()
+   ((block entry.6 ((set a.2 '1) (set b.3 '2) (set c.4 '3)) (goto k.1))
+    (block k.1 ((set t.5 (primcall eq? a.2 '3))) (if t.5 block.7 block.8))
+    (block block.7 () (return b.3))
+    (block
+     block.8
+     ((set a.9 b.3)
+      (set b.10 c.4)
+      (set c.11 a.2)
+      (set a.2 a.9)
+      (set b.3 b.10)
+      (set c.4 c.11))
+     (goto k.1))))))

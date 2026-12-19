@@ -10,10 +10,13 @@
          Lnoletrec unparse-Lnoletrec parse-Lnoletrec
          Lclosure unparse-Lclosure parse-Lclosure
          Lanf unparse-Lanf parse-Lanf
-         datum?)
+         Lblock unparse-Lblock parse-Lblock
+         Lmachine unparse-Lmachine parse-Lmachine
+         datum?
+         register?)
 
 (define (datum? x)
-  (or (number? x) (boolean? x) (char? x) (string? x) (null? x) (symbol? x)
+  (or (fixnum-value? x) (boolean? x) (char? x) (string? x) (null? x) (symbol? x)
       (and (pair? x) (datum? (car x)) (datum? (cdr x)))))
 
 (define-language Lsrc
@@ -173,6 +176,88 @@
     (tail-apply a0 a* ... a1)
     (direct-tail-call f a* ...)))
 
+(define-language Lblock
+  (terminals
+   (symbol (x f l))
+   (datum (d))
+   (operation (pr)))
+  (Program (p)
+    (program f (proc* ...)))
+  (Procedure (proc)
+    (procedure f (x0* ...) (x1* ...) (bl* ...))
+    (procedure f (x0* ...) (x1* ...) x (bl* ...)))
+  (Block (bl)
+    (block l (s* ...) t))
+  (Atom (a)
+    x
+    (quote d))
+  (Rhs (r)
+    a
+    (primcall pr a* ...)
+    (make-closure f a* ...)
+    (closure-call a a* ...)
+    (closure-apply a0 a* ... a1))
+  (Statement (s)
+    (set x r))
+  (Tail (t)
+    (goto l)
+    (if a l0 l1)
+    (case-pair a l0 l1)
+    (case-null a l0 l1)
+    (return a)
+    (tail-call a a* ...)
+    (tail-apply a0 a* ... a1)
+    (direct-tail-call f a* ...)))
+
+(define registers
+  '(x0 x1 x2 x3 x4 x5 x6 x7 x8 x13 x14 x15 x16 x17
+    x19 x20 x21 x22 x23 x24 x25 x26 x27 x28))
+
+(define (register? x)
+  (and (memq x registers) #t))
+
+(define-language Lmachine
+  (terminals
+   (symbol (x f l c))
+   (integer (n))
+   (register (r))
+   (string (s)))
+  (Program (p)
+    (program f (s* ...) (dt* ...) (proc* ...)))
+  (Data (dt)
+    (words l w* ...)
+    (characters l s))
+  (Word (w)
+    n
+    (address l n))
+  (Procedure (proc)
+    (procedure f (bl* ...))
+    (procedure f n (r* ...) (bl* ...)))
+  (Block (bl)
+    (block l (i* ...)))
+  (Operand (o)
+    x
+    (reg r)
+    (stack n)
+    (imm n)
+    (address l n))
+  (Instruction (i)
+    (move o0 o1)
+    (load o0 o1 n)
+    (store o0 o1 n)
+    (equal-set o0 o1 o2)
+    (tag-set o0 o1 n)
+    (call-runtime c (r* ...))
+    (call-closure (r* ...))
+    (check-argument-count n)
+    (jump l)
+    (branch-equal o0 o1 l0 l1)
+    (branch-tag o n l0 l1)
+    (return)
+    (tail-procedure f (r* ...))
+    (tail-closure (r* ...))
+    (tail-runtime c (r* ...))))
+
 (define-parser parse-Lsrc Lsrc)
 (define-parser parse-Lcore Lcore)
 (define-parser parse-Lpure Lpure)
@@ -180,3 +265,5 @@
 (define-parser parse-Lnoletrec Lnoletrec)
 (define-parser parse-Lclosure Lclosure)
 (define-parser parse-Lanf Lanf)
+(define-parser parse-Lblock Lblock)
+(define-parser parse-Lmachine Lmachine)

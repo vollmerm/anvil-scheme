@@ -1,11 +1,17 @@
 #lang racket/base
 
-(provide primitive?
+(provide fixnum-value?
+         primitive?
          operation?
          variadic-primitive?
          primitive-arity
          primitive-minimum-arity
          primitive-identity)
+
+(define fixnum-limit (expt 2 60))
+
+(define (fixnum-value? x)
+  (and (exact-integer? x) (< (- fixnum-limit) x fixnum-limit)))
 
 (struct fixed (count))
 (struct variadic (minimum identity))

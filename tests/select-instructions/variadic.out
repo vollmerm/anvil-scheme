@@ -1,0 +1,17 @@
+(program
+ main
+ ()
+ ()
+ ((procedure
+   list.1
+   ((block entry.3 ((move xs.2 (reg x0)) (move (reg x0) xs.2) (return)))))
+  (procedure
+   list.1/entry
+   ((block
+     entry.5
+     ((move (reg x16) (address list.1 0))
+      (move (reg x17) (imm 0))
+      (tail-runtime
+       anvil_variadic_entry
+       (x0 x1 x2 x3 x4 x5 x6 x7 x14 x15 x16 x17))))))
+  (procedure main ((block entry.4 ((tail-procedure list.1 ())))))))

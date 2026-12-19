@@ -1,0 +1,13 @@
+(program
+ main
+ ()
+ ()
+ ((procedure main 1 (x19 x20 x21)
+    ((block entry.1
+       ((move (reg x19) (imm 8))
+        (move (stack 0) (reg x19))
+        (load (reg x20) (reg x19) 7)
+        (equal-set (reg x21) (reg x20) (stack 0))
+        (branch-equal (reg x21) (imm 36) block.2 block.3)))
+     (block block.2 ((move (reg x0) (reg x20)) (return)))
+     (block block.3 ((move (reg x0) (reg x19)) (tail-runtime anvil_apply (x0 x1))))))))

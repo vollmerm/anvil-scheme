@@ -3,6 +3,7 @@
 (require racket/match
          nanopass/base
          "../languages.rkt"
+         "../primitives.rkt"
          "lattice.rkt")
 
 (provide atom-approx
@@ -33,7 +34,11 @@
 
 (define (integer-operation op)
   (lambda (a b)
-    (and (exact-integer? a) (exact-integer? b) (list (op a b)))))
+    (and (exact-integer? a)
+         (exact-integer? b)
+         (let ([result (op a b)])
+           (and (or (boolean? result) (fixnum-value? result))
+                (list result))))))
 
 (define (total-operation op)
   (lambda arguments

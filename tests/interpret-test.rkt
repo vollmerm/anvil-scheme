@@ -14,7 +14,8 @@
 (define-runtime-path here ".")
 
 (define lanf-stages
-  (member 'anf-convert (pass-names)))
+  (for/list ([p passes] #:when (eq? (pass-language p) 'Lanf))
+    (pass-name p)))
 
 (define (run source stage)
   (interpret (parse-Lanf (compile-program source #:stop-after stage))))

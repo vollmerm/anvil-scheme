@@ -1,0 +1,12 @@
+(program
+ main
+ ((procedure
+   sign.1
+   ()
+   (n.2)
+   ((block entry.6 ((set t.3 (primcall < n.2 '0))) (if t.3 block.7 block.8))
+    (block block.7 () (return '-1))
+    (block block.8 ((set t.4 (primcall = n.2 '0))) (if t.4 block.9 block.10))
+    (block block.9 () (return '0))
+    (block block.10 () (return '1))))
+  (procedure main () () ((block entry.5 () (direct-tail-call sign.1 '-5))))))

@@ -1,0 +1,24 @@
+(program
+ main
+ ((procedure
+   fib.1
+   ()
+   (n.2)
+   ((block entry.11 ((set i.4 n.2) (set a.5 '0) (set b.6 '1)) (goto k.3))
+    (block
+     k.3
+     ((set done.7 (primcall = i.4 '0)))
+     (if done.7 block.12 block.13))
+    (block block.12 () (return a.5))
+    (block
+     block.13
+     ((set i.8 (primcall - i.4 '1))
+      (set c.9 (primcall + a.5 b.6))
+      (set i.14 i.8)
+      (set a.15 b.6)
+      (set b.16 c.9)
+      (set i.4 i.14)
+      (set a.5 a.15)
+      (set b.6 b.16))
+     (goto k.3))))
+  (procedure main () () ((block entry.10 () (direct-tail-call fib.1 '10))))))

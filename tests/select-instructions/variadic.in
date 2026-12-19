@@ -1,0 +1,6 @@
+(program
+ main
+ ((procedure list.1 () () xs.2
+    ((block entry.3 () (return xs.2))))
+  (procedure main () ()
+    ((block entry.4 () (direct-tail-call list.1))))))

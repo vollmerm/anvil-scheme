@@ -1,0 +1,5 @@
+(program
+ ()
+ (let x.1 (primcall cons '1 '())
+   (let y.2 (primcall car x.1)
+     (return y.2))))

@@ -1,0 +1,18 @@
+(program
+ main
+ ()
+ ()
+ ((procedure main
+    ((block entry.1
+       ((move a.2 (imm 8))
+        (branch-equal a.2 (imm 36) left.3 right.4)))
+     (block left.3
+       ((move b.5 (imm 16))
+        (move (reg x0) b.5)
+        (return)))
+     (block right.4
+       ((move c.6 (imm 24))
+        (move (reg x0) a.2)
+        (move (reg x1) c.6)
+        (call-runtime anvil_cons (x0 x1))
+        (return)))))))

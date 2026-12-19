@@ -1,0 +1,5 @@
+(program
+ main
+ ((procedure main () ()
+    ((block entry.1 ()
+       (tail-apply f.2 '1 '2 l.3))))))

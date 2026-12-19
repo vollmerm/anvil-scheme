@@ -1,0 +1,20 @@
+(program
+ main
+ ("apple")
+ ((characters string.1 "hi")
+  (words pair.2 2 (address string.1 7) 20))
+ ((procedure f.3 1 ()
+    ((block entry.4
+       ((move (stack 0) (reg x0))
+        (tag-set (stack 0) (stack 0) 1)
+        (move (reg x0) (stack 0))
+        (return)))))
+  (procedure main 3 ()
+    ((block entry.5
+       ((move (stack 0) (address pair.2 1))
+        (load (stack 1) (stack 0) 7)
+        (store (imm 8) (stack 0) 15)
+        (equal-set (stack 2) (stack 1) (imm 20))
+        (branch-equal (stack 2) (imm 36) block.6 block.7)))
+     (block block.6 ((move (reg x0) (stack 0)) (tail-procedure f.3 (x0))))
+     (block block.7 ((move (reg x0) (imm 13)) (return)))))))

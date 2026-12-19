@@ -1,0 +1,24 @@
+(program
+ main
+ ((procedure
+   g.1
+   (y.2)
+   (x.3)
+   xs.4
+   ((block
+     entry.11
+     ((set s.5 (primcall + x.3 y.2)))
+     (tail-apply x.3 s.5 xs.4))))
+  (procedure
+   h.6
+   ()
+   (f.7)
+   ((block entry.12 ((set v.8 (closure-call f.7 '1))) (tail-call f.7 v.8))))
+  (procedure
+   main
+   ()
+   ()
+   ((block
+     entry.10
+     ((set c.9 (make-closure g.1 '2)))
+     (direct-tail-call h.6 c.9))))))

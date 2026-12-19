@@ -1,0 +1,8 @@
+(program
+ ()
+ (loop k.1 (a.2 b.3 c.4)
+   (let t.5 (primcall eq? a.2 '3)
+     (if t.5
+         (return b.3)
+         (jump k.1 b.3 c.4 a.2)))
+   (jump k.1 '1 '2 '3)))

@@ -1,0 +1,8 @@
+(program
+ main
+ ((procedure main () ()
+    ((block entry.1 () (if x.2 block.3 block.4))
+     (block block.3 () (case-pair x.2 block.5 block.6))
+     (block block.4 () (case-null x.2 block.5 block.6))
+     (block block.5 () (goto block.6))
+     (block block.6 () (return '0))))))

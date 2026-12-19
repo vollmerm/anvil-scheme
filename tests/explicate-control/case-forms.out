@@ -1,0 +1,21 @@
+(program
+ main
+ ((procedure
+   len.1
+   ()
+   (l.2 n.3)
+   ((block entry.11 () (case-null l.2 block.12 block.13))
+    (block block.12 ((set e.4 l.2)) (return n.3))
+    (block block.13 ((set p.5 l.2)) (case-pair p.5 block.14 block.15))
+    (block
+     block.14
+     ((set c.6 p.5)
+      (set d.7 (primcall unsafe-cdr c.6))
+      (set m.8 (primcall + n.3 '1)))
+     (direct-tail-call len.1 d.7 m.8))
+    (block block.15 ((set o.9 p.5)) (return '#f))))
+  (procedure
+   main
+   ()
+   ()
+   ((block entry.10 () (direct-tail-call len.1 '(1 2 3) '0))))))

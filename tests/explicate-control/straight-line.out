@@ -1,0 +1,10 @@
+(program
+ main
+ ((procedure
+   main
+   ()
+   ()
+   ((block
+     entry.3
+     ((set x.1 (primcall cons '1 '())) (set y.2 (primcall car x.1)))
+     (return y.2))))))

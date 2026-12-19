@@ -1,0 +1,16 @@
+(program
+ main
+ ((procedure main () ()
+    ((block entry.1
+       ((set a.2 '42)
+        (set b.3 '-1)
+        (set c.4 '#t)
+        (set d.5 '#f)
+        (set e.6 '())
+        (set f.7 '#\a)
+        (set g.8 'apple)
+        (set h.9 'banana)
+        (set i.10 'apple)
+        (set j.11 '"hi")
+        (set k.12 '(1 (apple . "x"))))
+       (return k.12))))))

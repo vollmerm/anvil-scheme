@@ -1,0 +1,11 @@
+(program
+ main
+ ()
+ ()
+ ((procedure
+   main
+   ((block entry.1 ((branch-equal x.2 (imm 36) block.4 block.3)))
+    (block block.3 ((branch-tag x.2 1 block.5 block.6)))
+    (block block.4 ((branch-equal x.2 (imm 20) block.5 block.6)))
+    (block block.5 ((jump block.6)))
+    (block block.6 ((move (reg x0) (imm 0)) (return)))))))

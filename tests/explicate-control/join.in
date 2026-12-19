@@ -1,0 +1,6 @@
+(program
+ ((procedure f.1 () (b.2)
+    (join k.3 (r.4)
+      (let s.5 (primcall + r.4 '1) (return s.5))
+      (if b.2 (jump k.3 '10) (jump k.3 '20)))))
+ (direct-tail-call f.1 '#t))

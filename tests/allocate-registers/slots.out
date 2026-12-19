@@ -1,0 +1,25 @@
+(program
+ main
+ ()
+ ()
+ ((procedure
+   f.1
+   0
+   ()
+   ((block
+     entry.2
+     ((equal-set (reg x8) (reg x0) (reg x1))
+      (move (reg x0) (reg x8))
+      (return)))))
+  (procedure
+   main
+   0
+   ()
+   ((block
+     entry.6
+     ((move (reg x0) (imm 8))
+      (store (reg x0) (reg x8) 15)
+      (load (reg x13) (reg x8) 7)
+      (branch-equal (reg x13) (imm 36) block.10 block.11)))
+    (block block.10 ((return)))
+    (block block.11 ((move (reg x0) (reg x13)) (return)))))))

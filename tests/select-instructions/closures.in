@@ -1,0 +1,10 @@
+(program
+ main
+ ((procedure add.1 (n.2) (x.3)
+    ((block entry.4 ((set s.5 (primcall + n.2 x.3))) (return s.5))))
+  (procedure main () ()
+    ((block entry.6
+       ((set c.7 (make-closure add.1 '10))
+        (set v.8 (closure-call c.7 '1))
+        (set w.9 (closure-apply c.7 '(2))))
+       (tail-call c.7 w.9))))))

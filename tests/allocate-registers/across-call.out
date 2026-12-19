@@ -1,0 +1,17 @@
+(program
+ main
+ ()
+ ()
+ ((procedure
+   main
+   0
+   (x19)
+   ((block
+     entry.1
+     ((move (reg x0) (imm 8))
+      (move (reg x19) (imm 16))
+      (call-runtime anvil_box (x0))
+      (move (reg x1) (reg x0))
+      (move (reg x0) (reg x19))
+      (call-runtime anvil_cons (x0 x1))
+      (return)))))))

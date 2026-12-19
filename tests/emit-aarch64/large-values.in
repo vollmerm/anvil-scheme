@@ -1,0 +1,12 @@
+(program
+ main
+ ()
+ ()
+ ((procedure main 600 ()
+    ((block entry.1
+       ((move (stack 599) (imm 1234567890123))
+        (move (stack 0) (imm -8))
+        (load (stack 1) (stack 0) 4000)
+        (branch-equal (stack 1) (imm 100000) block.2 block.3)))
+     (block block.2 ((move (reg x0) (stack 599)) (return)))
+     (block block.3 ((move (reg x0) (stack 1)) (return)))))))

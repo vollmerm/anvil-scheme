@@ -1,0 +1,11 @@
+(program
+ ((procedure fib.1 () (n.2)
+    (loop k.3 (i.4 a.5 b.6)
+      (let done.7 (primcall = i.4 '0)
+        (if done.7
+            (return a.5)
+            (let i.8 (primcall - i.4 '1)
+              (let c.9 (primcall + a.5 b.6)
+                (jump k.3 i.8 b.6 c.9)))))
+      (jump k.3 n.2 '0 '1))))
+ (direct-tail-call fib.1 '10))

@@ -2,7 +2,8 @@
 
 (require racket/list
          nanopass/base
-         "languages.rkt")
+         "languages.rkt"
+         "primitives.rkt")
 
 (provide interpret
          (struct-out closure)
@@ -25,13 +26,21 @@
               (current-continuation-marks))))
     (accessor v)))
 
+(define (checked-arithmetic name op)
+  (lambda (a b)
+    (define result (op a b))
+    (unless (fixnum-value? result)
+      (error name "integer overflow"))
+    result))
+
 (define operations
   (hasheq 'car car 'cdr cdr 'cons cons 'pair? pair? 'null? null?
           'symbol? symbol? 'eq? eqv? 'not not
           'box box 'unbox unbox 'set-box! set-box!
           'make-vector make-vector 'vector? vector? 'vector-length vector-length
           'vector-ref vector-ref 'vector-set! vector-set!
-          '+ + '* * '- - '= = '< < '> > 'quotient quotient 'remainder remainder
+          '+ (checked-arithmetic '+ +) '* (checked-arithmetic '* *) '- (checked-arithmetic '- -)
+          '= = '< < '> > 'quotient quotient 'remainder remainder
           'char? char? 'char->integer char->integer 'integer->char integer->char
           'string? string? 'make-string make-string 'string-length string-length
           'string-ref string-ref 'string-set! string-set!

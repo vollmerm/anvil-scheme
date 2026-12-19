@@ -1,0 +1,14 @@
+(program
+ main
+ ()
+ ()
+ ((procedure
+   main
+   ((block entry.1 ((move a.2 (imm 8)) (move u.6 (imm 16)) (jump loop.4)))
+    (block
+     loop.4
+     ((move t.5 a.2)
+      (move a.2 u.6)
+      (move u.6 t.5)
+      (branch-equal a.2 (imm 8) loop.4 done.7)))
+    (block done.7 ((move (reg x0) u.6) (return)))))))

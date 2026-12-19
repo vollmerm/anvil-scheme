@@ -1,0 +1,35 @@
+(program
+ main
+ ()
+ ()
+ ((procedure
+   main
+   0
+   (x19 x20 x21)
+   ((block
+     entry.1
+     ((move (reg x8) (imm 8))
+      (move (reg x13) (imm 16))
+      (move (reg x7) (imm 24))
+      (move (reg x6) (imm 32))
+      (move (reg x5) (imm 40))
+      (move (reg x4) (imm 48))
+      (move (reg x3) (imm 56))
+      (move (reg x2) (imm 64))
+      (move (reg x1) (imm 72))
+      (move (reg x19) (imm 80))
+      (move (reg x20) (imm 88))
+      (move (reg x21) (imm 96))
+      (store (reg x8) (reg x0) 7)
+      (store (reg x13) (reg x0) 7)
+      (store (reg x7) (reg x0) 7)
+      (store (reg x6) (reg x0) 7)
+      (store (reg x5) (reg x0) 7)
+      (store (reg x4) (reg x0) 7)
+      (store (reg x3) (reg x0) 7)
+      (store (reg x2) (reg x0) 7)
+      (store (reg x1) (reg x0) 7)
+      (store (reg x19) (reg x0) 7)
+      (store (reg x20) (reg x0) 7)
+      (store (reg x21) (reg x0) 7)
+      (return)))))))

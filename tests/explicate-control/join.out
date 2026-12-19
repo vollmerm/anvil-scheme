@@ -1,0 +1,11 @@
+(program
+ main
+ ((procedure
+   f.1
+   ()
+   (b.2)
+   ((block entry.7 () (if b.2 block.8 block.9))
+    (block k.3 ((set s.5 (primcall + r.4 '1))) (return s.5))
+    (block block.8 ((set r.4 '10)) (goto k.3))
+    (block block.9 ((set r.4 '20)) (goto k.3))))
+  (procedure main () () ((block entry.6 () (direct-tail-call f.1 '#t))))))

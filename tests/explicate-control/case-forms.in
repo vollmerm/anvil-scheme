@@ -1,0 +1,10 @@
+(program
+ ((procedure len.1 () (l.2 n.3)
+    (case-null l.2
+      (e.4 (return n.3))
+      (p.5 (case-pair p.5
+             (c.6 (let d.7 (primcall unsafe-cdr c.6)
+                    (let m.8 (primcall + n.3 '1)
+                      (direct-tail-call len.1 d.7 m.8))))
+             (o.9 (return '#f)))))))
+ (direct-tail-call len.1 '(1 2 3) '0))
